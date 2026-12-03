@@ -1,0 +1,1 @@
+# Please-don-t-copy.news-ai
