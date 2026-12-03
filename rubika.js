@@ -45,5 +45,9 @@ async function getUpdates() {
     }
   );
 
-  return await response.json();
+  const result = await response.json();
+
+  console.log("RUBIKA UPDATES RESPONSE:", JSON.stringify(result));
+
+  return result;
 }
