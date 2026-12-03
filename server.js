@@ -116,9 +116,39 @@ app.get("/health", (req, res) => {
 });
 
 loadDatabase();
+async function findGroupId() {
+  try {
+    const result = await getUpdates();
 
+    const updates =
+      result?.data?.updates ||
+      result?.updates ||
+      [];
+
+    console.log("Updates:", updates.length);
+
+    for (const update of updates) {
+      const chatId =
+        update.chat_id ||
+        update.update?.chat_id ||
+        update.message?.chat_id;
+
+      if (chatId) {
+        console.log("GROUP CHAT ID:", chatId);
+      }
+    }
+
+    if (updates.length === 0) {
+      console.log("No updates. Send a new group message.");
+    }
+
+  } catch (error) {
+    console.log("GET UPDATES ERROR:", error.message);
+  }
+}
 app.listen(PORT, () => {
   console.log("OVER NEWS AI started!");
+  setTimeout(findGroupId, 3000);
   console.log("Port:", PORT);
 
   checkNews();
