@@ -4,7 +4,7 @@ const Parser = require("rss-parser");
 const parser = new Parser({
   timeout: 20000,
   headers: {
-    "User-Agent": "OVER-NEWS-AI/1.0"
+    "User-Agent": "OVER-NEWS-AI/2.0"
   }
 });
 
