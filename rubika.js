@@ -30,4 +30,20 @@ async function sendMessage(text) {
   return result;
 }
 
-module.exports = { sendMessage };
+module.exports = { sendMessage, getUpdates };
+async function getUpdates() {
+  const token = process.env.RUBIKA_TOKEN;
+
+  const response = await fetch(
+    `https://botapi.rubika.ir/v3/${token}/getUpdates`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ limit: 10 })
+    }
+  );
+
+  return await response.json();
+}
