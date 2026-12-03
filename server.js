@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 
 const { getNews } = require("./news");
-const { sendMessage } = require("./rubika");
+const { sendMessage, getUpdates } = require("./rubika");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
